@@ -1,0 +1,32 @@
+workdir: workflow.basedir
+
+rule all:
+    input:
+        "Model.csv",
+        "CRISPRGeneEffect.csv"
+
+rule download_model:
+    input:
+        "md5sums.txt"
+    output:
+        "Model.csv"
+    localrule: True
+    shell:
+        """
+        curl --fail --location --retry 3 --output {output} https://ndownloader.figshare.com/files/51065297
+        hash=$(grep 'Model.csv$' {input} | cut -d ' ' -f1)
+        echo "$hash  {output}" | md5sum --check
+        """
+
+rule download_crispr:
+    input:
+        "md5sums.txt"
+    output:
+        "CRISPRGeneEffect.csv"
+    localrule: True
+    shell:
+        """
+        curl --fail --location --retry 3 --output {output} https://ndownloader.figshare.com/files/51064667
+        hash=$(grep 'CRISPRGeneEffect.csv$' {input} | cut -d ' ' -f1)
+        echo "$hash  {output}" | md5sum --check
+        """

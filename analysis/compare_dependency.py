@@ -91,3 +91,6 @@ if __name__ == "__main__": #prevent worker processes from rerunning the entire s
     print(results_df)
 
     results_df.to_csv(f"compare_dependency-{COHORT}.tsv", sep="\t", index=False) #save results with the cohort code in the filename
+
+
+#testing dependencies in snakemake agaaaaaaaaaaaaaaaain

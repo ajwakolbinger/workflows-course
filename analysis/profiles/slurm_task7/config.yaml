@@ -1,0 +1,18 @@
+
+executor: slurm
+jobs: 1
+
+default-resources:
+  slurm_partition: standard
+
+set-threads:
+  compare_dependency: 1
+  plot_dependency: 1
+
+set-resources:
+  compare_dependency:
+    mem_mb: 4000
+    runtime: 10
+  plot_dependency:
+    mem_mb: 1000
+    runtime: 5

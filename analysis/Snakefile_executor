@@ -1,0 +1,37 @@
+rule all:
+    input:
+        "plot_dependency-BRCA.pdf"
+
+module downloads:
+    snakefile: "../data/Snakefile"
+    prefix: "../data"
+
+use rule download_model from downloads
+use rule download_crispr from downloads
+
+rule compare_dependency:
+    input:
+        raw_model="../data/Model.csv",
+        raw_crispr="../data/CRISPRGeneEffect.csv",
+        script="compare_dependency.py"
+    output:
+        "compare_dependency-BRCA.tsv"
+    threads: 1
+    resources:
+        mem_mb=4000,
+        runtime=10
+    shell:
+        "python3 compare_dependency.py BRCA KRAS PIK3CA --workers 1"
+
+rule plot_dependency:
+    input:
+        table="compare_dependency-BRCA.tsv",
+        script="plot_dependency.py"
+    output:
+        "plot_dependency-BRCA.pdf"
+    threads: 1
+    resources:
+        mem_mb=1000,
+        runtime=5
+    shell:
+        "python3 plot_dependency.py BRCA"

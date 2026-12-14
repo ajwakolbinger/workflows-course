@@ -32,3 +32,5 @@ figure.savefig(f"plot_dependency-{COHORT}.pdf") #generalize output filename with
 #from commandline, call with: 
 #python plot_dependency_argparse.py BRCA
 #python plot_dependency_argparse.py LUSC
+
+# testing plotting dependencies with snakemake, will this run? 

@@ -1,0 +1,51 @@
+# Exercise: compare BRCA against LUAD, then add LUSC with a wildcard.
+# Run Snakemake from analysis/, with the data in ../data/.
+# Choose either the R scripts or the Python scripts for both steps.
+# The template is commented out: uncomment and complete each section.
+# Use the cohort and gene arguments from Exercise 1.
+
+# rule all:
+#     input:
+#         # TODO: name the final PDF to request when running the workflow.
+
+# rule compare_dependency:
+#     input:
+#         # TODO: list Model.csv, CRISPRGeneEffect.csv, and the comparison script.
+#     output:
+#         # TODO: name the single summary table written by the script.
+#     shell:
+#         # TODO: run the comparison with its interpreter and --workers 1.
+#         # Pass the data directory if it differs from ../data.
+
+# rule plot_dependency:
+#     input:
+#         # TODO: list the summary table and the plotting script.
+#         # The shared table path links this rule to the calculation rule.
+#     output:
+#         # TODO: name the single PDF written by the plotting script.
+#     shell:
+#         # TODO: pass BRCA to the plotting script to read compare_dependency-BRCA.tsv.
+
+
+rule all:
+    input:
+        "plot_dependency-BRCA.pdf"
+
+rule compare_dependency:
+    input:
+        raw_model="../data/Model.csv",
+        raw_crispr="../data/CRISPRGeneEffect.csv",
+        script="compare_dependency.py"
+    output:
+        "compare_dependency-BRCA.tsv"
+    shell:
+        "python3 compare_dependency.py BRCA KRAS PIK3CA --workers 1"
+
+rule plot_dependency:
+    input:
+        table="compare_dependency-BRCA.tsv",
+        script="plot_dependency.py"
+    output:
+        "plot_dependency-BRCA.pdf"
+    shell:
+        "python3 plot_dependency.py BRCA"

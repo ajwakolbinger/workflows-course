@@ -1,0 +1,40 @@
+workdir: workflow.basedir
+
+rule all:
+    input:
+        expand("compare_dependency-{cohort}.tsv", cohort=["BRCA", "LUSC"]),
+        expand("plot_dependency-{cohort}.pdf", cohort=["BRCA", "LUSC"])
+
+module downloads:
+    snakefile: "../data/Snakefile"
+    prefix: "../data"
+
+use rule download_model from downloads
+use rule download_crispr from downloads
+
+rule compare_dependency:
+    input:
+        raw_model="../data/Model.csv",
+        raw_crispr="../data/CRISPRGeneEffect.csv",
+        script="compare_dependency.py"
+    output:
+        "compare_dependency-{cohort}.tsv"
+    threads: 2
+    resources:
+        mem_mb=4000,
+        runtime=10
+    shell:
+        "python3 compare_dependency.py {wildcards.cohort} KRAS PIK3CA --workers {threads}"
+
+rule plot_dependency:
+    input:
+        table="compare_dependency-{cohort}.tsv",
+        script="plot_dependency.py"
+    output:
+        "plot_dependency-{cohort}.pdf"
+    threads: 1
+    resources:
+        mem_mb=1000,
+        runtime=5
+    shell:
+        "python3 plot_dependency.py {wildcards.cohort}"
